@@ -1,0 +1,22 @@
+# Geheimnisse
+.env
+
+# Laufzeitdaten (Datenbank, Fotos, Backups)
+data/*.db
+data/*.db-*
+data/*.bak*
+data/containers.json
+data/requests.json
+uploads/
+uploads_archive/
+backups/
+_history/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sicherungskopien
+*.bak*

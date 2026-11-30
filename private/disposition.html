@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/fonts.css?v=1">
+<title>Container-Disposition · Containerbuch</title>
+<script>(function(){var i;try{i=localStorage.getItem('kd-theme-idx')}catch(e){}document.documentElement.setAttribute('data-theme',Number(i)?'light':'dark');})();</script>
+<style>
+:root{
+  --bg:#f4f1ea; --bg-tint:#ebe7de; --paper:#fbfaf6; --paper-2:#f0ece4;
+  --border:#dcd6ca; --border-strong:#b9b2a4; --ink:#0f0e0c; --ink-2:#2b2925;
+  --muted:#69655d; --muted-2:#938e84;
+  --brand:#0f0e0c; --brand-dark:#2b2925; --brand-darker:#0f0e0c; --brand-soft:#ebe7de; --brand-softer:#f4f1ea;
+  --amber:#93600f; --amber-soft:#f3e8d4; --sage:#4a7536; --sage-soft:#e6ecdc;
+  --rose:#a3402c; --rose-soft:#f5e1db; --slate:#5c5852; --slate-soft:#ebe7de;
+  --display:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-label:12px;
+}
+/* ── Dark-Theme (synct mit der Design-Auswahl der App ueber localStorage kd-theme-idx) ── */
+html[data-theme="dark"]{
+  --bg:#0f0e0c; --bg-tint:#0f0e0c; --paper:#171613; --paper-2:#0f0e0c;
+  --border:#2c2a26; --border-strong:#45423c; --ink:#ece8e0; --ink-2:#d4cfc5;
+  --muted:#a8a49c; --muted-2:#7a766f;
+  --brand:#ece8e0; --brand-dark:#ece8e0; --brand-darker:#ece8e0;
+  --brand-soft:rgba(236,232,224,.14); --brand-softer:rgba(236,232,224,.07);
+  --amber:#dcab5c; --amber-soft:rgba(208,136,67,.14);
+  --sage:#9dbd7f; --sage-soft:rgba(79,191,119,.13);
+  --rose:#e07f68; --rose-soft:rgba(224,106,117,.13);
+  --slate:#a8a49c; --slate-soft:rgba(168,164,156,.12);
+}
+html[data-theme="dark"] body{background:var(--bg)}
+
+html[data-theme="dark"] .demo-note{border-color:rgba(208,136,67,.4)}
+html[data-theme="dark"] .demo-note p{color:#e3c69e}
+html[data-theme="dark"] .demo-note strong{color:#f0d9b8}
+html[data-theme="dark"] .fchip.on{background:var(--brand);border-color:var(--brand);color:#171613}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+a{color:var(--brand-dark)}
+
+/* Access guard */
+#guard{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:14px;text-align:center;padding:24px}
+#guard .card{background:var(--paper);border:1px solid var(--border);border-radius:3px;padding:34px 30px;max-width:400px;box-shadow:none}
+#guard h2{font-size:22px;margin-bottom:8px}
+#guard p{color:var(--muted);font-size:15px}
+#guard .lock{display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:18px}
+#guard .lock svg{width:26px;height:26px;flex:none;margin-right:10px}
+#guard .lock span{color:var(--muted);font-weight:400;margin-left:.3em}
+#guard a.btn{display:inline-block;margin-top:16px;background:var(--brand);color:var(--bg);padding:11px 22px;border-radius:2px;text-decoration:none;font-weight:600}
+body.locked #page{display:none}
+body.ok #guard{display:none}
+
+/* Header: Marke links, Navigation rechts (am Handy darunter) */
+.top{background:#0f0e0c;border-bottom:1px solid #2c2a26;color:#ece8e0;padding:18px 0 60px;position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1}
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-bottom:34px}
+.cb-brand{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:#ece8e0;text-decoration:none}
+.cb-brand svg{width:24px;height:24px;flex:none;margin-right:10px}
+.cb-brand span{color:#a8a49c;font-weight:400;margin-left:.3em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a49c;margin-bottom:14px}
+.top h1{font-size:clamp(30px,5vw,44px);color:#ece8e0;margin-bottom:12px}
+.top .sub{font-size:clamp(15px,2.3vw,18px);color:#ece8e0;max-width:640px}
+.internal-tag{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid rgba(236,232,224,.24);color:#ece8e0;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:2px;margin-bottom:20px;font-family:var(--mono)}
+.top-links{display:flex;flex-wrap:wrap;gap:8px}
+.top-links a{display:inline-flex;align-items:center;min-height:40px;color:#ece8e0;font-size:13px;text-decoration:none;border:1px solid rgba(236,232,224,.24);padding:0 14px;border-radius:2px}
+.top-links a:hover{border-color:#ece8e0}
+.top-links a.back{background:#ece8e0;border-color:#ece8e0;color:#0f0e0c;font-weight:600}
+.top-links a.back:hover{opacity:.85}
+
+/* Stat band */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;margin:-34px auto 0;position:relative;z-index:5;box-shadow:none}
+.stat{background:var(--paper);padding:20px 16px;text-align:center}
+.stat .n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--brand-dark);line-height:1}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
+
+/* Demo-Hinweis */
+.demo-note{display:flex;gap:13px;align-items:flex-start;background:var(--amber-soft);border:1px solid #ecd3ac;border-radius:3px;padding:15px 18px;margin:26px 0 0}
+.demo-note p{font-size:14px;color:#6d4a17;line-height:1.5}
+.demo-note strong{color:#54370e}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 16px}
+.search{flex:1 1 220px;min-width:200px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--border-strong);border-radius:3px;font-family:var(--sans);font-size:14.5px;background:var(--paper);color:var(--ink)}
+.search input:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
+.search .sic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.fchip{font-size:13px;font-weight:600;padding:8px 14px;min-height:40px;border-radius:2px;border:1px solid var(--border-strong);background:var(--paper);color:var(--ink-2);cursor:pointer;font-family:var(--sans);transition:.12s}
+.fchip:hover{border-color:var(--brand)}
+.fchip.on{background:var(--brand-darker);border-color:var(--brand-darker);color:var(--bg)}
+select.tsel{padding:9px 12px;min-height:40px;border:1px solid var(--border-strong);border-radius:3px;font-family:var(--sans);font-size:13.5px;background:var(--paper);color:var(--ink)}
+
+/* Tabelle */
+.tbl-card{background:var(--paper);border:1px solid var(--border);border-radius:3px;overflow:hidden;box-shadow:none;margin-bottom:14px}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+thead th{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;background:var(--paper-2);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--brand-softer)}
+.cnr{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}
+.ctyp{color:var(--ink-2)} .ctyp .sz{color:var(--muted);font-size:12.5px;display:block}
+.cloc{font-weight:600;color:var(--ink-2)} .cloc .since{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cmat{color:var(--muted);font-size:13.5px;max-width:220px}
+.cmove{font-size:12.5px;color:var(--muted);white-space:nowrap;font-family:var(--mono)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:2px;white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-baustelle{background:var(--sage-soft);color:var(--sage)}
+.b-lager{background:var(--slate-soft);color:var(--slate)}
+.b-unterwegs{background:var(--amber-soft);color:var(--amber)}
+.b-entsorger{background:var(--rose-soft);color:var(--rose)}
+.empty{padding:40px;text-align:center;color:var(--muted);font-size:15px}
+.count-line{font-size:13px;color:var(--muted);margin:0 2px 40px}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:26px 0 40px;margin-top:20px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--muted);align-items:center}
+footer a{display:inline-block;padding:12px 2px}
+
+@media(max-width:700px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .top{padding:16px 0 56px}
+  .top-bar{margin-bottom:26px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search{flex:0 0 auto;min-width:0}
+  .chips{justify-content:flex-start}
+}
+thead th{font-weight:600}
+</style>
+</head>
+<body class="locked">
+
+<!-- Zugriffs-Schutz -->
+<div id="guard">
+  <div class="card">
+    <div class="lock"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.4" aria-hidden="true"><path d="M29 6.5H5.6L10.2 25.5H25"/></svg>Containerbuch <span>· von Contena</span></div>
+    <h2 id="g-title">Zugriff wird geprüft…</h2>
+    <p id="g-msg">Einen Moment.</p>
+    <a class="btn" id="g-btn" href="/" style="display:none">Zum Login</a>
+  </div>
+</div>
+
+<div id="page">
+
+  <header class="top">
+    <div class="wrap">
+      <div class="top-bar">
+        <a class="cb-brand" href="/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.4" aria-hidden="true"><path d="M29 6.5H5.6L10.2 25.5H25"/></svg>Containerbuch <span>· von Contena</span></a>
+        <nav class="top-links" aria-label="Seiten">
+          <a class="back" href="/">← Zur App</a>
+          <a href="/funktionalitaet">Systemübersicht</a>
+        </nav>
+      </div>
+      <div class="internal-tag">● INTERN · nur Superadmin</div>
+      <div class="eyebrow">Disposition</div>
+      <h1>Container-Disposition</h1>
+      <p class="sub">Der komplette Behälterbestand auf einen Blick&nbsp;–&nbsp;<wbr>welche Mulde steht wo, seit wann, und was ist darin. Sortiert für die Dispo, gedacht für alle Baustellen.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n" id="s-total">—</div><div class="l">Behälter gesamt</div></div>
+      <div class="stat"><div class="n" id="s-site">—</div><div class="l">Auf Baustellen</div></div>
+      <div class="stat"><div class="n" id="s-lager">—</div><div class="l">Im Lager</div></div>
+      <div class="stat"><div class="n" id="s-move">—</div><div class="l">Unterwegs / Entsorger</div></div>
+    </div>
+
+    <div class="demo-note">
+      <p><strong>Vorschau mit Beispieldaten.</strong> Die Anbindung ans Live-Containerbuch folgt: Sobald ein Container auf einer Baustelle als „angeliefert“ gebucht wird, springt sein Standort hier automatisch um&nbsp;–&nbsp;<wbr>die Dispo sieht jederzeit, wo jede Mulde steht.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg class="sic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="text" id="q" placeholder="Nr., Standort oder Material" aria-label="Container suchen" oninput="render()">
+      </div>
+      <div class="chips" id="status-chips">
+        <button type="button" class="fchip on" data-st="alle" onclick="setStatus(this)">Alle</button>
+        <button type="button" class="fchip" data-st="baustelle" onclick="setStatus(this)">Auf Baustelle</button>
+        <button type="button" class="fchip" data-st="lager" onclick="setStatus(this)">Im Lager</button>
+        <button type="button" class="fchip" data-st="unterwegs" onclick="setStatus(this)">Unterwegs</button>
+        <button type="button" class="fchip" data-st="entsorger" onclick="setStatus(this)">Beim Entsorger</button>
+      </div>
+      <select class="tsel" id="typ" onchange="render()">
+        <option value="alle">Alle Typen</option>
+        <option value="Absetzmulde">Absetzmulden</option>
+        <option value="Abrollcontainer">Abrollcontainer</option>
+      </select>
+    </div>
+
+    <div class="tbl-card">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Container-Nr</th>
+              <th>Typ / Größe</th>
+              <th>Status</th>
+              <th>Standort</th>
+              <th>Material / Inhalt</th>
+              <th>Letzte Bewegung</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" style="display:none">Keine Behälter passen zu diesem Filter.</div>
+    </div>
+    <p class="count-line" id="count-line"></p>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>Containerbuch · Disposition (Vorschau)</div>
+      <div><a href="/">Zur App</a> · <a href="/funktionalitaet">Systemübersicht</a></div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// ---- Zugriffsschutz: nur Superadmin ----
+(async function(){
+  const tk = localStorage.getItem('cm_token');
+  const setGuard=(ic,title,msg,showBtn)=>{
+    document.getElementById('g-title').textContent=title;
+    document.getElementById('g-msg').textContent=msg;
+    document.getElementById('g-btn').style.display=showBtn?'inline-block':'none';
+  };
+  if(!tk){ setGuard('','Anmeldung nötig','Diese Seite ist nur für den Betreiber. Bitte einloggen.',true); return; }
+  try{
+    // serverseitig verifizieren (superadmin-only Endpoint)
+    const r = await fetch('/api/users',{headers:{'X-Token':tk}});
+    if(r.status===200){
+      document.body.classList.remove('locked'); document.body.classList.add('ok');
+      render();
+    }else if(r.status===403){
+      setGuard('','Kein Zugriff','Diese Seite ist nur für den Superadmin sichtbar.',true);
+    }else{
+      setGuard('','Sitzung abgelaufen','Bitte neu anmelden.',true);
+    }
+  }catch(e){ setGuard('','Verbindungsfehler','Server nicht erreichbar. Später erneut versuchen.',true); }
+})();
+
+// ---- Beispieldaten (Dummy-Flotte) ----
+// Felder: nr, typ, groesse, status, standort, seit, material, bewegung
+const FLEET = [
+  {nr:'C-101', typ:'Absetzmulde',     groesse:'7 m³',  status:'baustelle', standort:'Demo-Baustelle',   seit:'2026-07-14', material:'KMF / Mineralwolle (Big Bags)', bewegung:'14.07. · angeliefert'},
+  {nr:'C-102', typ:'Absetzmulde',     groesse:'7 m³',  status:'baustelle', standort:'Demo-Baustelle',   seit:'2026-07-18', material:'Bauschutt, rein',               bewegung:'18.07. · getauscht'},
+  {nr:'C-103', typ:'Absetzmulde',     groesse:'10 m³', status:'lager',     standort:'Zentrallager',            seit:'2026-07-02', material:'– leer –',                      bewegung:'02.07. · eingelagert'},
+  {nr:'C-104', typ:'Absetzmulde',     groesse:'10 m³', status:'baustelle', standort:'BV Klinikum Dortmund',    seit:'2026-07-09', material:'Baustellenabfälle, gemischt',   bewegung:'09.07. · angeliefert'},
+  {nr:'C-105', typ:'Absetzmulde',     groesse:'7 m³',  status:'entsorger', standort:'AGR Herten (Entleerung)', seit:'2026-07-20', material:'Dachpappe, teerhaltig',         bewegung:'20.07. · abgeholt'},
+  {nr:'C-106', typ:'Absetzmulde',     groesse:'10 m³', status:'unterwegs', standort:'→ Demo-Baustelle', seit:'2026-07-22', material:'– leer –',                      bewegung:'22.07. · Transport gestartet'},
+  {nr:'C-107', typ:'Absetzmulde',     groesse:'5 m³',  status:'lager',     standort:'Zentrallager',            seit:'2026-06-27', material:'– leer –',                      bewegung:'27.06. · eingelagert'},
+  {nr:'C-108', typ:'Absetzmulde',     groesse:'7 m³',  status:'baustelle', standort:'BV Schulzentrum Hamm',    seit:'2026-07-16', material:'Gips / Trockenbau',             bewegung:'16.07. · angeliefert'},
+  {nr:'C-201', typ:'Abrollcontainer', groesse:'20 m³', status:'baustelle', standort:'Demo-Baustelle',   seit:'2026-07-06', material:'Mischschutt',                   bewegung:'06.07. · angeliefert'},
+  {nr:'C-202', typ:'Abrollcontainer', groesse:'20 m³', status:'lager',     standort:'Zentrallager',            seit:'2026-07-11', material:'– leer –',                      bewegung:'11.07. · eingelagert'},
+  {nr:'C-203', typ:'Abrollcontainer', groesse:'33 m³', status:'baustelle', standort:'BV Schulzentrum Hamm',    seit:'2026-07-03', material:'Holz A1–A3',                    bewegung:'03.07. · angeliefert'},
+  {nr:'C-204', typ:'Abrollcontainer', groesse:'36 m³', status:'baustelle', standort:'Demo-Baustelle',   seit:'2026-06-30', material:'Gips / Trockenbau',             bewegung:'30.06. · angeliefert'},
+  {nr:'C-205', typ:'Abrollcontainer', groesse:'36 m³', status:'entsorger', standort:'Deponie (Entleerung)',    seit:'2026-07-21', material:'Asbestzement (Big Bags)',       bewegung:'21.07. · abgeholt'},
+  {nr:'C-206', typ:'Abrollcontainer', groesse:'40 m³', status:'lager',     standort:'Zentrallager',            seit:'2026-07-15', material:'– leer –',                      bewegung:'15.07. · Rückführung'},
+  {nr:'C-207', typ:'Abrollcontainer', groesse:'40 m³', status:'baustelle', standort:'BV Klinikum Dortmund',    seit:'2026-07-12', material:'Sperrige Abfälle',              bewegung:'12.07. · angeliefert'},
+  {nr:'C-208', typ:'Abrollcontainer', groesse:'20 m³', status:'unterwegs', standort:'→ Zentrallager',          seit:'2026-07-22', material:'– leer –',                      bewegung:'22.07. · Rückführung gestartet'},
+  {nr:'C-209', typ:'Abrollcontainer', groesse:'33 m³', status:'baustelle', standort:'Demo-Baustelle',   seit:'2026-07-19', material:'KMF / Mineralwolle (Big Bags)', bewegung:'19.07. · getauscht'},
+  {nr:'C-210', typ:'Abrollcontainer', groesse:'36 m³', status:'lager',     standort:'Zentrallager',            seit:'2026-05-30', material:'– leer –',                      bewegung:'30.05. · eingelagert'},
+];
+
+const ST_LABEL = {baustelle:'Auf Baustelle', lager:'Im Lager', unterwegs:'Unterwegs', entsorger:'Beim Entsorger'};
+let activeStatus = 'alle';
+
+function setStatus(btn){
+  activeStatus = btn.dataset.st;
+  document.querySelectorAll('#status-chips .fchip').forEach(b=>b.classList.toggle('on', b===btn));
+  render();
+}
+
+function daysSince(iso){
+  const d = Math.floor((Date.now() - new Date(iso+'T00:00:00').getTime()) / 86400000);
+  if(d<=0) return 'heute';
+  if(d===1) return 'seit 1 Tag';
+  return 'seit '+d+' Tagen';
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render(){
+  const q = (document.getElementById('q').value||'').toLowerCase().trim();
+  const typ = document.getElementById('typ').value;
+  const list = FLEET.filter(c=>{
+    if(activeStatus!=='alle' && c.status!==activeStatus) return false;
+    if(typ!=='alle' && c.typ!==typ) return false;
+    if(q && !(c.nr+' '+c.standort+' '+c.material+' '+c.typ).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  // Statistiken (immer über die Gesamtflotte)
+  document.getElementById('s-total').textContent = FLEET.length;
+  document.getElementById('s-site').textContent  = FLEET.filter(c=>c.status==='baustelle').length;
+  document.getElementById('s-lager').textContent = FLEET.filter(c=>c.status==='lager').length;
+  document.getElementById('s-move').textContent  = FLEET.filter(c=>c.status==='unterwegs'||c.status==='entsorger').length;
+
+  const tb = document.getElementById('rows');
+  tb.innerHTML = list.map(c=>
+    '<tr>'+
+      '<td class="cnr">'+esc(c.nr)+'</td>'+
+      '<td class="ctyp">'+esc(c.typ)+'<span class="sz">'+esc(c.groesse)+'</span></td>'+
+      '<td><span class="badge b-'+c.status+'">'+ST_LABEL[c.status]+'</span></td>'+
+      '<td class="cloc">'+esc(c.standort)+'<span class="since">'+daysSince(c.seit)+'</span></td>'+
+      '<td class="cmat">'+esc(c.material)+'</td>'+
+      '<td class="cmove">'+esc(c.bewegung)+'</td>'+
+    '</tr>'
+  ).join('');
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  document.getElementById('count-line').textContent = list.length+' von '+FLEET.length+' Behältern angezeigt · Beispieldaten';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- VORLAGE: Vor dem Einsatz alle Angaben in [eckigen Klammern] und die Kontaktdaten durch die eigenen ersetzen. Keine Rechtsberatung. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/fonts.css?v=1">
+<title>Datenschutzerklärung · Containerbuch</title>
+<script>(function(){var i;try{i=localStorage.getItem('kd-theme-idx')}catch(e){}document.documentElement.setAttribute('data-theme',Number(i)?'light':'dark');})();</script>
+<style>
+:root{
+  --bg:#f4f1ea; --paper:#fbfaf6; --paper-2:#f0ece4;
+  --border:#dcd6ca; --border-strong:#b9b2a4; --ink:#0f0e0c; --ink-2:#2b2925;
+  --muted:#69655d; --muted-2:#938e84; --brand:#0f0e0c; --brand-dark:#2b2925; --brand-soft:#ebe7de;
+  --display:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-label:12px;
+}
+/* ── Dark-Theme (synct mit der Design-Auswahl der App ueber localStorage kd-theme-idx) ── */
+html[data-theme="dark"]{
+  --bg:#0f0e0c; --bg-tint:#0f0e0c; --paper:#171613; --paper-2:#0f0e0c;
+  --border:#2c2a26; --border-strong:#45423c; --ink:#ece8e0; --ink-2:#d4cfc5;
+  --muted:#a8a49c; --muted-2:#7a766f;
+  --brand:#ece8e0; --brand-dark:#ece8e0; --brand-darker:#ece8e0;
+  --brand-soft:rgba(236,232,224,.14); --brand-softer:rgba(236,232,224,.07);
+  --amber:#dcab5c; --amber-soft:rgba(208,136,67,.14);
+  --sage:#9dbd7f; --sage-soft:rgba(79,191,119,.13);
+  --rose:#e07f68; --rose-soft:rgba(224,106,117,.13);
+  --slate:#a8a49c; --slate-soft:rgba(168,164,156,.12);
+}
+html[data-theme="dark"] body{background:var(--bg)}
+
+html[data-theme="dark"] .toc a:hover{background:var(--paper-2)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+a{color:var(--brand-dark)}
+
+/* Header: Marke links, Navigation rechts (am Handy darunter) */
+.top{background:#0f0e0c;border-bottom:1px solid #2c2a26;color:#ece8e0;padding:18px 0 56px;position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1}
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-bottom:34px}
+.cb-brand{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:#ece8e0;text-decoration:none}
+.cb-brand svg{width:24px;height:24px;flex:none;margin-right:10px}
+.cb-brand span{color:#a8a49c;font-weight:400;margin-left:.3em}
+.top-links{display:flex;flex-wrap:wrap;gap:8px}
+.top-links a{display:inline-flex;align-items:center;min-height:40px;color:#ece8e0;font-size:13px;text-decoration:none;border:1px solid rgba(236,232,224,.24);padding:0 14px;border-radius:2px}
+.top-links a:hover{border-color:#ece8e0}
+.top-links a.back{background:#ece8e0;border-color:#ece8e0;color:#0f0e0c;font-weight:600}
+.top-links a.back:hover{opacity:.85}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a49c;margin-bottom:12px}
+.top h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,42px);letter-spacing:-.015em;color:#ece8e0;margin-bottom:8px}
+.top .sub{color:#ece8e0;font-size:15.5px;max-width:600px}
+
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;margin:-30px 0 30px;position:relative;z-index:5;align-items:start}
+.toc{position:sticky;top:18px;background:var(--paper);border:1px solid var(--border);border-radius:3px;padding:16px 8px;box-shadow:none}
+.toc .t{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--brand);padding:0 12px 8px}
+.toc a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:5px 12px;border-radius:3px;border-left:2px solid transparent}
+.toc a:hover{color:var(--brand-dark);background:var(--paper-2);border-left-color:var(--brand)}
+.toc a b{font-family:var(--mono);font-size:var(--fs-label);color:var(--muted);margin-right:6px;font-weight:600}
+
+.card{background:var(--paper);border:1px solid var(--border);border-radius:3px;padding:clamp(20px,4vw,40px);box-shadow:none}
+h2{font-family:var(--display);font-weight:600;font-size:20px;margin:30px 0 10px;color:var(--ink-2);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;scroll-margin-top:16px}
+h2:first-of-type{margin-top:0}
+h2 .n{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;background:transparent;border:1px solid var(--border-strong);color:var(--ink-2);width:26px;height:26px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+ul{margin:0 0 12px 20px;font-size:14.5px;color:var(--ink-2)}
+li{margin-bottom:5px}
+.block{font-family:var(--mono);font-size:14px;line-height:1.9;background:var(--paper-2);border:1px solid var(--border);border-left:1px solid var(--border-strong);border-radius:3px;padding:16px 20px;margin:4px 0 8px}
+.block a{display:inline-block;padding:12px 0;margin:-12px 0}
+.tag{font-family:var(--mono);font-size:var(--fs-label);font-weight:400;background:transparent;border:1px solid var(--border);color:var(--muted);padding:2px 9px;border-radius:2px;vertical-align:middle;letter-spacing:.04em}
+
+footer{padding:4px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--muted);align-items:center}
+footer a{display:inline-block;padding:12px 2px}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;display:none}
+  .top{padding:16px 0 52px}
+  .top-bar{margin-bottom:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="cb-brand" href="/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.4" aria-hidden="true"><path d="M29 6.5H5.6L10.2 25.5H25"/></svg>Containerbuch <span>· von Contena</span></a>
+      <nav class="top-links" aria-label="Seiten"><a class="back" href="/">← Zur App</a><a href="/impressum">Impressum</a></nav>
+    </div>
+    <div class="eyebrow">Rechtliches</div>
+    <h1>Datenschutzerklärung</h1>
+    <p class="sub">Informationen zur Verarbeitung personenbezogener Daten gemäß Art.&nbsp;13 DSGVO</p>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+  <nav class="toc" aria-label="Inhalt">
+    <div class="t">Inhalt</div>
+    <a href="#s1"><b>1</b>Verantwortlicher</a>
+    <a href="#s2"><b>2</b>Überblick</a>
+    <a href="#s3"><b>3</b>Hosting</a>
+    <a href="#s4"><b>4</b>Server-Logfiles</a>
+    <a href="#s5"><b>5</b>Benutzerkonten</a>
+    <a href="#s6"><b>6</b>Inhaltsdaten</a>
+    <a href="#s7"><b>7</b>Cookies</a>
+    <a href="#s8"><b>8</b>Schriftarten</a>
+    <a href="#s9"><b>9</b>Empfänger</a>
+    <a href="#s10"><b>10</b>Speicherdauer</a>
+    <a href="#s11"><b>11</b>Ihre Rechte</a>
+    <a href="#s12"><b>12</b>Datensicherheit</a>
+  </nav>
+
+  <div class="card">
+    <h2 id="s1"><span class="n">1</span>Verantwortlicher</h2>
+    <p>Verantwortlich für die Datenverarbeitung im Sinne der DSGVO ist:</p>
+    <div class="block">
+      [Name / Firma]<br>
+      [Straße Nr.]<br>
+      [PLZ Ort]<br>
+      E-Mail: <a href="mailto:kontakt@example.org">kontakt@example.org</a>
+    </div>
+
+    <h2 id="s2"><span class="n">2</span>Überblick</h2>
+    <p>Containerbuch ist eine zugangsbeschränkte Fachanwendung zur digitalen
+    Containerdokumentation in der Schadstoffsanierung. Es werden ausschließlich die Daten
+    verarbeitet, die für den Betrieb der Anwendung und die Erfüllung der gesetzlichen
+    Nachweispflichten (insb. Kreislaufwirtschaftsgesetz&nbsp;–&nbsp;<wbr>KrWG) erforderlich sind. Es findet
+    <strong>kein Tracking, keine Werbung und keine Weitergabe zu Werbezwecken</strong> statt.</p>
+
+    <h2 id="s3"><span class="n">3</span>Hosting <span class="tag">Auftragsverarbeitung</span></h2>
+    <p>Die Anwendung wird auf Servern der Hetzner Online GmbH, Industriestr. 25,
+    91710 Gunzenhausen, Deutschland, betrieben. Die Daten werden ausschließlich in einem
+    Rechenzentrum innerhalb Deutschlands gespeichert. Mit dem Hoster besteht ein Vertrag
+    zur Auftragsverarbeitung (Art.&nbsp;28 DSGVO).</p>
+    <p>Rechtsgrundlage: Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an einem sicheren,
+    zuverlässigen Betrieb).</p>
+
+    <h2 id="s4"><span class="n">4</span>Server-Logfiles</h2>
+    <p>Beim Aufruf der Anwendung erhebt der Webserver automatisch Zugriffsdaten, die Ihr
+    Browser übermittelt. Dies umfasst:</p>
+    <ul>
+      <li>IP-Adresse</li>
+      <li>Datum und Uhrzeit des Zugriffs</li>
+      <li>aufgerufene Adresse / Datei</li>
+      <li>HTTP-Statuscode und übertragene Datenmenge</li>
+      <li>Browsertyp und Betriebssystem (User-Agent)</li>
+    </ul>
+    <p>Diese Daten dienen ausschließlich dem technischen Betrieb, der Abwehr von Angriffen
+    (z.&nbsp;B. automatische Sperrung verdächtiger IP-Adressen) und der Fehleranalyse. Eine
+    Zusammenführung mit anderen Daten oder eine Identifizierung der Person erfolgt nicht.
+    Rechtsgrundlage: Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Die Logs werden 14&nbsp;Tage aufbewahrt und danach automatisch gelöscht.</p>
+
+    <h2 id="s5"><span class="n">5</span>Benutzerkonten &amp; Anmeldung</h2>
+    <p>Der Zugang zur Anwendung erfolgt über persönliche Benutzerkonten. Hierbei werden
+    verarbeitet:</p>
+    <ul>
+      <li><strong>Benutzername</strong> und zugewiesene <strong>Rolle</strong> (z.&nbsp;B. Admin, Facharbeiter, Fahrer, Waage, Nur Lesen)</li>
+      <li><strong>Passwort</strong>&nbsp;–&nbsp;<wbr>ausschließlich als nicht umkehrbarer kryptografischer Hash (bcrypt) gespeichert, niemals im Klartext</li>
+      <li>ein technisch notwendiges <strong>Sitzungs-Token</strong> (Cookie), um Sie während der Sitzung angemeldet zu halten</li>
+      <li>bei jeder Anmeldung Zeitpunkt, IP-Adresse und technische Geräteinformationen (User-Agent) zur Zugriffs- und Datensicherheit</li>
+    </ul>
+    <p>Zweck ist die Bereitstellung des zugangsbeschränkten Dienstes. Rechtsgrundlage:
+    Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Durchführung des Nutzungsverhältnisses) sowie Art.&nbsp;6 Abs.&nbsp;1
+    lit.&nbsp;f DSGVO (Zugriffs- und Datensicherheit).</p>
+
+    <h2 id="s6"><span class="n">6</span>Inhaltsdaten der Anwendung</h2>
+    <p>Im Rahmen der Nutzung werden die fachlich erforderlichen Daten erfasst:</p>
+    <ul>
+      <li>Container-Einträge (Kennung, Status, Abfallschlüssel/AVV, Material, Gewicht/Wiegedaten, Verwertungsverfahren, Notizen, Zeitstempel)</li>
+      <li>Baustellen-Stammdaten (Bezeichnung, Auftraggeber, Adresse) und Entsorger-Stammdaten (Firma, amtliche Kennnummern, Kontaktdaten)</li>
+      <li><strong>Fotodokumentation</strong> (vom Nutzer aufgenommene Bilder zur Vorher-/Nachher-Dokumentation, Wiegescheine)</li>
+      <li>ein <strong>Protokoll (Audit-Log)</strong> über sicherheitsrelevante Aktionen (welcher Nutzer wann welche Änderung vorgenommen hat)</li>
+    </ul>
+    <p>Soweit hierbei personenbezogene Daten Dritter (z.&nbsp;B. Auftraggeber, Ansprechpartner von
+    Entsorgungsunternehmen) erfasst werden, erfolgt dies im Verantwortungsbereich der jeweils
+    nutzenden Baustelle/Firma. Zweck ist die Vertrags- und Auftragsabwicklung sowie die
+    Erfüllung gesetzlicher Nachweis- und Aufbewahrungspflichten. Rechtsgrundlage:
+    Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b und lit.&nbsp;c DSGVO (rechtliche Verpflichtung, u.&nbsp;a. KrWG) sowie
+    Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO.</p>
+
+    <h2 id="s7"><span class="n">7</span>Cookies</h2>
+    <p>Die Anwendung setzt ausschließlich <strong>einen technisch notwendigen Sitzungs-Cookie</strong>
+    zur Aufrechterhaltung des Logins. Es werden <strong>keine</strong> Tracking-, Analyse- oder
+    Marketing-Cookies und keine Cookies von Drittanbietern verwendet. Für technisch notwendige
+    Cookies ist nach §&nbsp;25 Abs.&nbsp;2 TDDDG keine Einwilligung erforderlich.</p>
+
+    <h2 id="s8"><span class="n">8</span>Schriftarten &amp; externe Inhalte</h2>
+    <p>Alle Schriftarten und Ressourcen werden direkt vom eigenen Server ausgeliefert. Es
+    werden <strong>keine externen Dienste</strong> (z.&nbsp;B. Schriftarten-, Karten- oder
+    Analysedienste) eingebunden, die Ihre Daten an Dritte übertragen würden.</p>
+
+    <h2 id="s9"><span class="n">9</span>Empfänger der Daten</h2>
+    <p>Eine Weitergabe an Dritte findet nicht statt&nbsp;–&nbsp;<wbr>mit Ausnahme des oben genannten
+    Hosting-Dienstleisters als Auftragsverarbeiter. Eine Übermittlung in Länder außerhalb der EU/des EWR erfolgt nicht.</p>
+
+    <h2 id="s10"><span class="n">10</span>Speicherdauer</h2>
+    <p>Personenbezogene Daten werden gelöscht, sobald der Zweck ihrer Verarbeitung entfällt
+    und keine gesetzlichen Aufbewahrungsfristen (z.&nbsp;B. nach KrWG&nbsp;–&nbsp;<wbr>Registerdaten mindestens
+    drei Jahre&nbsp;–, HGB, AO) entgegenstehen. Benutzerkonten werden nach Beendigung des
+    Nutzungsverhältnisses deaktiviert und gelöscht. Anmeldeprotokolle (Zeitpunkt, IP-Adresse, Browserkennung) werden nach 12&nbsp;Monaten automatisch gelöscht, die Zugriffsprotokolle des Webservers nach 14&nbsp;Tagen.</p>
+
+    <h2 id="s11"><span class="n">11</span>Ihre Rechte</h2>
+    <p>Sie haben bezüglich Ihrer Daten das Recht auf Auskunft, Berichtigung, Löschung,
+    Einschränkung, Datenübertragbarkeit und Widerspruch. Eine formlose Nachricht an die unter
+    Punkt 1 genannte E-Mail-Adresse genügt.</p>
+    <p>Zudem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde. Zuständig ist
+    die <strong>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen
+    (LDI NRW)</strong>, Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener">www.ldi.nrw.de</a>.</p>
+
+    <h2 id="s12"><span class="n">12</span>Datensicherheit</h2>
+    <p>Zum Schutz Ihrer Daten sind insbesondere folgende Maßnahmen umgesetzt:</p>
+    <ul>
+      <li>durchgehende Transportverschlüsselung (TLS 1.2/1.3, HSTS)</li>
+      <li>Passwörter nur als bcrypt-Hash, rollenbasierte Zugriffskontrolle</li>
+      <li>Schutz vor automatisierten Angriffen (Rate-Limiting, IP-Sperren)</li>
+      <li>isolierte, rechtebeschränkte Ausführung der Anwendung (Sandbox, kein Root)</li>
+      <li>zugriffsbeschränkte, regelmäßige Datensicherungen</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Stand: 24.&nbsp;September 2026</span>
+    <span><a href="/">Zur App</a> · <a href="/impressum">Impressum →</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

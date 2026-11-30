@@ -1,0 +1,5 @@
+fastapi>=0.135
+uvicorn>=0.44
+python-multipart>=0.0.24
+Pillow>=12.2
+bcrypt>=3.2

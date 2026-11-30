@@ -1,0 +1,6 @@
+{
+  "container_namen": ["C-001", "C-002", "C-003"],
+  "entsorger": ["Muster Entsorgung GmbH", "Beispiel Recycling GmbH"],
+  "transporteure": ["Muster Containerdienst GmbH", "Beispiel Transporte GmbH"],
+  "standorte": ["Musterstraße 1, 12345 Musterstadt"]
+}

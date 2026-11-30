@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/fonts.css?v=1">
+<title>Entsorgerregister · Containerbuch</title>
+<script>(function(){var i;try{i=localStorage.getItem('kd-theme-idx')}catch(e){}document.documentElement.setAttribute('data-theme',Number(i)?'light':'dark');})();</script>
+<style>
+:root{
+  --bg:#f4f1ea; --bg-tint:#ebe7de; --paper:#fbfaf6; --paper-2:#f0ece4;
+  --border:#dcd6ca; --border-strong:#b9b2a4; --ink:#0f0e0c; --ink-2:#2b2925;
+  --muted:#69655d; --muted-2:#938e84;
+  --brand:#0f0e0c; --brand-dark:#2b2925; --brand-darker:#0f0e0c; --brand-soft:#ebe7de; --brand-softer:#f4f1ea;
+  --amber:#93600f; --amber-soft:#f3e8d4; --sage:#4a7536; --sage-soft:#e6ecdc;
+  --rose:#a3402c; --rose-soft:#f5e1db; --slate:#5c5852; --slate-soft:#ebe7de;
+  --display:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-label:12px;
+}
+html[data-theme="dark"]{
+  --bg:#0f0e0c; --bg-tint:#0f0e0c; --paper:#171613; --paper-2:#0f0e0c;
+  --border:#2c2a26; --border-strong:#45423c; --ink:#ece8e0; --ink-2:#d4cfc5;
+  --muted:#a8a49c; --muted-2:#7a766f;
+  --brand:#ece8e0; --brand-dark:#ece8e0; --brand-darker:#ece8e0;
+  --brand-soft:rgba(236,232,224,.14); --brand-softer:rgba(236,232,224,.07);
+  --amber:#dcab5c; --amber-soft:rgba(208,136,67,.14);
+  --sage:#9dbd7f; --sage-soft:rgba(79,191,119,.13);
+  --rose:#e07f68; --rose-soft:rgba(224,106,117,.13);
+  --slate:#a8a49c; --slate-soft:rgba(168,164,156,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+a{color:var(--brand-dark)}
+
+#guard{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:14px;text-align:center;padding:24px}
+#guard .gcard{background:var(--paper);border:1px solid var(--border);border-radius:3px;padding:34px 30px;max-width:400px;box-shadow:none}
+#guard h2{font-size:22px;margin-bottom:8px}
+#guard p{color:var(--muted);font-size:15px}
+#guard .lock{display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:18px}
+#guard .lock svg{width:26px;height:26px;flex:none;margin-right:10px}
+#guard .lock span{color:var(--muted);font-weight:400;margin-left:.3em}
+#guard a.btn{display:inline-block;margin-top:16px;background:var(--brand);color:var(--bg);padding:11px 22px;border-radius:2px;text-decoration:none;font-weight:600}
+body.locked #page{display:none}
+body.ok #guard{display:none}
+
+/* Header: Marke links, Navigation rechts (am Handy darunter) */
+.top{background:#0f0e0c;border-bottom:1px solid #2c2a26;color:#ece8e0;padding:18px 0 58px;position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1}
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-bottom:34px}
+.cb-brand{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:#ece8e0;text-decoration:none}
+.cb-brand svg{width:24px;height:24px;flex:none;margin-right:10px}
+.cb-brand span{color:#a8a49c;font-weight:400;margin-left:.3em}
+.top-links{display:flex;flex-wrap:wrap;gap:8px}
+.top-links a{display:inline-flex;align-items:center;min-height:40px;color:#ece8e0;font-size:13px;text-decoration:none;border:1px solid rgba(236,232,224,.24);padding:0 14px;border-radius:2px}
+.top-links a:hover{border-color:#ece8e0}
+.top-links a.back{background:#ece8e0;border-color:#ece8e0;color:#0f0e0c;font-weight:600}
+.top-links a.back:hover{opacity:.85}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a49c;margin-bottom:14px}
+.internal-tag{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid rgba(236,232,224,.24);color:#ece8e0;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:2px;margin-bottom:20px;font-family:var(--mono)}
+.top h1{font-size:clamp(30px,5vw,44px);color:#ece8e0;margin-bottom:12px}
+.top .sub{font-size:clamp(15px,2.3vw,18px);color:#ece8e0;max-width:640px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;margin:-34px auto 26px;position:relative;z-index:5;box-shadow:none}
+.stat{background:var(--paper);padding:20px 16px;text-align:center}
+.stat .n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--brand-dark);line-height:1}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
+
+.tbl-card{background:var(--paper);border:1px solid var(--border);border-radius:3px;overflow:hidden;box-shadow:none;margin-bottom:22px}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:920px}
+thead th{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;background:var(--paper-2);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--brand-softer)}
+.ename{font-weight:600;color:var(--ink)}
+.enum{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.emuted{color:var(--muted);font-size:13.5px}
+.badge-warn{display:inline-block;font-family:var(--mono);font-size:var(--fs-label);background:var(--amber-soft);color:var(--amber);border-radius:2px;padding:2px 9px;letter-spacing:.04em}
+.badge-off{display:inline-block;font-family:var(--mono);font-size:var(--fs-label);background:var(--slate-soft);color:var(--slate);border-radius:2px;padding:2px 9px}
+.rowbtn{font-family:var(--sans);font-size:12.5px;font-weight:600;background:var(--paper-2);border:1px solid var(--border-strong);color:var(--ink-2);border-radius:2px;padding:6px 12px;min-height:40px;cursor:pointer;transition:.14s}
+.rowbtn:hover{border-color:var(--brand);color:var(--brand)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+
+.form-card{background:var(--paper);border:1px solid var(--border);border-radius:3px;padding:22px 24px;box-shadow:none;margin-bottom:44px}
+.form-card .fc-head{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.f label{display:block;font-family:var(--mono);font-size:var(--fs-label);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.f input{width:100%;padding:10px 13px;border:1px solid var(--border-strong);border-radius:3px;font-family:var(--sans);font-size:14.5px;background:var(--paper-2);color:var(--ink)}
+.f input:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
+.frow{display:flex;gap:10px;flex-wrap:wrap}
+.btn-p{background:var(--brand);border:1px solid var(--brand);color:var(--bg);font-weight:600;font-size:14px;border-radius:2px;padding:11px 22px;cursor:pointer;transition:.14s;font-family:var(--sans)}
+.btn-p:hover{filter:brightness(1.08)}
+.btn-g{background:transparent;border:1px solid var(--border-strong);color:var(--ink-2);font-weight:600;font-size:14px;border-radius:2px;padding:11px 18px;cursor:pointer;transition:.14s;font-family:var(--sans)}
+.btn-g:hover{border-color:var(--brand);color:var(--brand)}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.msg.ok{color:var(--sage)} .msg.err{color:var(--rose)}
+
+footer{border-top:1px solid var(--border);padding:24px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--muted);align-items:center}
+footer a{display:inline-block;padding:12px 2px}
+
+@media(max-width:700px){
+  .stats{grid-template-columns:1fr}
+  .top{padding:16px 0 56px}
+  .top-bar{margin-bottom:26px}
+}
+thead th{font-weight:600}
+</style>
+</head>
+<body class="locked">
+
+<div id="guard">
+  <div class="gcard">
+    <div class="lock"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.4" aria-hidden="true"><path d="M29 6.5H5.6L10.2 25.5H25"/></svg>Containerbuch <span>· von Contena</span></div>
+    <h2 id="g-title">Zugriff wird geprüft…</h2>
+    <p id="g-msg">Einen Moment.</p>
+    <a class="btn" id="g-btn" href="/" style="display:none">Zum Login</a>
+  </div>
+</div>
+
+<div id="page">
+
+  <header class="top">
+    <div class="wrap">
+      <div class="top-bar">
+        <a class="cb-brand" href="/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.4" aria-hidden="true"><path d="M29 6.5H5.6L10.2 25.5H25"/></svg>Containerbuch <span>· von Contena</span></a>
+        <nav class="top-links" aria-label="Seiten">
+          <a class="back" href="/">← Zur App</a>
+          <a href="/disposition">Disposition</a>
+          <a href="/funktionalitaet">Systemübersicht</a>
+        </nav>
+      </div>
+      <div class="internal-tag">● INTERN · Admin &amp; Superadmin</div>
+      <div class="eyebrow">Register nach §&nbsp;49 KrWG</div>
+      <h1>Entsorgerregister</h1>
+      <p class="sub">Alle Entsorgungsfachbetriebe mit amtlichen Kennnummern&nbsp;–&nbsp;<wbr>die Stammdaten hinter jedem Containerbuch-Eintrag. Hier einpflegen, im Register überall verfügbar.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n" id="s-total">—</div><div class="l">Entsorger im Register</div></div>
+      <div class="stat"><div class="n" id="s-mitnr">—</div><div class="l">mit Entsorgernummer</div></div>
+      <div class="stat"><div class="n" id="s-ohnenr">—</div><div class="l">ohne Nummer · Pflege nötig</div></div>
+    </div>
+
+    <div class="tbl-card">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Entsorger</th>
+              <th>Entsorger-Nr.</th>
+              <th>Anlagen-Nr.</th>
+              <th>Anschrift</th>
+              <th>Kontakt</th>
+              <th style="text-align:right">Aktionen</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" style="display:none">Noch keine Entsorger im Register&nbsp;–&nbsp;<wbr>unten den ersten anlegen.</div>
+    </div>
+
+    <div class="form-card">
+      <div class="fc-head" id="form-title">Neuen Entsorger einpflegen</div>
+      <input type="hidden" id="f-id">
+      <div class="fgrid">
+        <div class="f"><label>Name *</label><input id="f-name" placeholder="z.&nbsp;B. Muster Entsorgung GmbH"></div>
+        <div class="f"><label>Entsorgernummer</label><input id="f-enr" placeholder="amtl. Nummer, z.&nbsp;B. E58200011"></div>
+        <div class="f"><label>Anlagennummer</label><input id="f-anr" placeholder="behördl. Anlagen-Nr."></div>
+        <div class="f"><label>Straße + Nr.</label><input id="f-strasse"></div>
+        <div class="f"><label>PLZ / Ort</label><input id="f-ort"></div>
+        <div class="f"><label>Ansprechpartner</label><input id="f-ap"></div>
+        <div class="f"><label>Telefon</label><input id="f-tel"></div>
+        <div class="f"><label>E-Mail</label><input id="f-mail"></div>
+        <div class="f"><label>Notiz</label><input id="f-notiz"></div>
+      </div>
+      <div class="frow">
+        <button type="button" class="btn-p" onclick="saveE()">Speichern</button>
+        <button type="button" class="btn-g" onclick="resetF()">Formular leeren</button>
+      </div>
+      <div class="msg" id="f-msg"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>Containerbuch · Entsorgerregister (§&nbsp;49 KrWG)</div>
+      <div><a href="/">Zur App</a> · <a href="/disposition">Disposition</a></div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+function hdrs(json){
+  var h = {'X-Token': (function(){ try{ return localStorage.getItem('cm_token')||''; }catch(e){ return ''; } })()};
+  if(json) h['Content-Type'] = 'application/json';
+  return h;
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+// Guard: Seite ist server-seitig auf Admin+Superadmin geriegelt — hier nur Session-Check
+(async function(){
+  var setG = function(ic,t,m,btn){
+    document.getElementById('g-title').textContent=t;
+    document.getElementById('g-msg').textContent=m;
+    document.getElementById('g-btn').style.display=btn?'inline-block':'none';
+  };
+  try{
+    var r = await fetch('/api/entsorger', {credentials:'include', headers: hdrs()});
+    if(r.status===200){
+      document.body.classList.remove('locked'); document.body.classList.add('ok');
+      load();
+    }else{
+      setG('','Anmeldung nötig','Bitte zuerst im Containerbuch einloggen.',true);
+    }
+  }catch(e){ setG('','Verbindungsfehler','Server nicht erreichbar.',true); }
+})();
+
+var LIST = [];
+async function load(){
+  try{
+    var r = await fetch('/api/entsorger?all=1', {credentials:'include', headers: hdrs()});
+    LIST = await r.json();
+  }catch(e){ LIST = []; }
+  render();
+}
+function render(){
+  var aktiv = LIST.filter(function(e){ return e.aktiv; });
+  document.getElementById('s-total').textContent = aktiv.length;
+  document.getElementById('s-mitnr').textContent = aktiv.filter(function(e){ return e.entsorgernummer; }).length;
+  document.getElementById('s-ohnenr').textContent = aktiv.filter(function(e){ return !e.entsorgernummer; }).length;
+  var tb = document.getElementById('rows');
+  tb.innerHTML = LIST.map(function(e){
+    return '<tr'+(e.aktiv?'':' style="opacity:.55"')+'>'
+      +'<td class="ename">'+esc(e.name)+(e.aktiv?'':' <span class="badge-off">deaktiviert</span>')
+        +(e.notiz?'<div class="emuted">'+esc(e.notiz)+'</div>':'')+'</td>'
+      +'<td class="enum">'+(e.entsorgernummer?esc(e.entsorgernummer):'<span class="badge-warn">fehlt</span>')+'</td>'
+      +'<td class="enum">'+(e.anlagennummer?esc(e.anlagennummer):'—')+'</td>'
+      +'<td class="emuted">'+esc([e.strasse,e.plz_ort].filter(Boolean).join(', ')||'—')+'</td>'
+      +'<td class="emuted">'+esc([e.ansprechpartner,e.telefon,e.email].filter(Boolean).join(' · ')||'—')+'</td>'
+      +'<td style="text-align:right;white-space:nowrap">'
+        +'<button class="rowbtn" onclick="editE(\''+e.id+'\')">Bearbeiten</button> '
+        +'<button class="rowbtn" onclick="toggleE(\''+e.id+'\','+(e.aktiv?0:1)+')">'+(e.aktiv?'Deaktivieren':'Aktivieren')+'</button>'
+      +'</td></tr>';
+  }).join('');
+  document.getElementById('empty').style.display = LIST.length ? 'none' : 'block';
+}
+function editE(id){
+  var e = LIST.find(function(x){ return x.id === id; });
+  if(!e) return;
+  document.getElementById('form-title').textContent = 'Entsorger bearbeiten: ' + e.name;
+  document.getElementById('f-id').value = e.id;
+  document.getElementById('f-name').value = e.name||'';
+  document.getElementById('f-enr').value = e.entsorgernummer||'';
+  document.getElementById('f-anr').value = e.anlagennummer||'';
+  document.getElementById('f-strasse').value = e.strasse||'';
+  document.getElementById('f-ort').value = e.plz_ort||'';
+  document.getElementById('f-ap').value = e.ansprechpartner||'';
+  document.getElementById('f-tel').value = e.telefon||'';
+  document.getElementById('f-mail').value = e.email||'';
+  document.getElementById('f-notiz').value = e.notiz||'';
+  window.scrollTo({top: document.querySelector('.form-card').offsetTop - 60, behavior:'smooth'});
+}
+function resetF(){
+  document.getElementById('form-title').textContent = 'Neuen Entsorger einpflegen';
+  ['f-id','f-name','f-enr','f-anr','f-strasse','f-ort','f-ap','f-tel','f-mail','f-notiz']
+    .forEach(function(id){ document.getElementById(id).value=''; });
+  setMsg('','');
+}
+function setMsg(t, cls){
+  var m = document.getElementById('f-msg');
+  m.textContent = t; m.className = 'msg ' + (cls||'');
+}
+async function saveE(){
+  var id = document.getElementById('f-id').value;
+  var body = {
+    name: document.getElementById('f-name').value.trim(),
+    entsorgernummer: document.getElementById('f-enr').value.trim(),
+    anlagennummer: document.getElementById('f-anr').value.trim(),
+    strasse: document.getElementById('f-strasse').value.trim(),
+    plz_ort: document.getElementById('f-ort').value.trim(),
+    ansprechpartner: document.getElementById('f-ap').value.trim(),
+    telefon: document.getElementById('f-tel').value.trim(),
+    email: document.getElementById('f-mail').value.trim(),
+    notiz: document.getElementById('f-notiz').value.trim(),
+  };
+  if(!body.name){ setMsg('Name ist Pflicht.','err'); return; }
+  try{
+    var r = await fetch(id ? '/api/entsorger/'+id : '/api/entsorger', {
+      method: id ? 'PUT' : 'POST',
+      headers: hdrs(true), credentials:'include',
+      body: JSON.stringify(body)});
+    if(!r.ok){ setMsg((await r.json()).error || 'Fehler beim Speichern.','err'); return; }
+    setMsg(id ? 'Gespeichert.' : 'Entsorger angelegt.','ok');
+    resetF(); load();
+  }catch(e){ setMsg('Fehler: '+e.message,'err'); }
+}
+async function toggleE(id, aktiv){
+  try{
+    await fetch('/api/entsorger/'+id, {method:'PUT', headers: hdrs(true),
+      credentials:'include', body: JSON.stringify({aktiv: aktiv})});
+    load();
+  }catch(e){}
+}
+</script>
+</body>
+</html>

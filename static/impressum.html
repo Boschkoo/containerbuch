@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- VORLAGE: Vor dem Einsatz alle Angaben in [eckigen Klammern] und die Kontaktdaten durch die eigenen ersetzen. Keine Rechtsberatung. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/fonts.css?v=1">
+<title>Impressum · Containerbuch</title>
+<script>(function(){var i;try{i=localStorage.getItem('kd-theme-idx')}catch(e){}document.documentElement.setAttribute('data-theme',Number(i)?'light':'dark');})();</script>
+<style>
+:root{
+  --bg:#f4f1ea; --paper:#fbfaf6; --paper-2:#f0ece4;
+  --border:#dcd6ca; --border-strong:#b9b2a4; --ink:#0f0e0c; --ink-2:#2b2925;
+  --muted:#69655d; --muted-2:#938e84; --brand:#0f0e0c; --brand-dark:#2b2925; --brand-soft:#ebe7de;
+  --display:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-label:12px;
+}
+/* ── Dark-Theme (synct mit der Design-Auswahl der App ueber localStorage kd-theme-idx) ── */
+html[data-theme="dark"]{
+  --bg:#0f0e0c; --bg-tint:#0f0e0c; --paper:#171613; --paper-2:#0f0e0c;
+  --border:#2c2a26; --border-strong:#45423c; --ink:#ece8e0; --ink-2:#d4cfc5;
+  --muted:#a8a49c; --muted-2:#7a766f;
+  --brand:#ece8e0; --brand-dark:#ece8e0; --brand-darker:#ece8e0;
+  --brand-soft:rgba(236,232,224,.14); --brand-softer:rgba(236,232,224,.07);
+  --amber:#dcab5c; --amber-soft:rgba(208,136,67,.14);
+  --sage:#9dbd7f; --sage-soft:rgba(79,191,119,.13);
+  --rose:#e07f68; --rose-soft:rgba(224,106,117,.13);
+  --slate:#a8a49c; --slate-soft:rgba(168,164,156,.12);
+}
+html[data-theme="dark"] body{background:var(--bg)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+a{color:var(--brand-dark)}
+
+/* Header: Marke links, Navigation rechts (am Handy darunter) */
+.top{background:#0f0e0c;border-bottom:1px solid #2c2a26;color:#ece8e0;padding:18px 0 56px;position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1}
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-bottom:34px}
+.cb-brand{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:#ece8e0;text-decoration:none}
+.cb-brand svg{width:24px;height:24px;flex:none;margin-right:10px}
+.cb-brand span{color:#a8a49c;font-weight:400;margin-left:.3em}
+.top-links{display:flex;flex-wrap:wrap;gap:8px}
+.top-links a{display:inline-flex;align-items:center;min-height:40px;color:#ece8e0;font-size:13px;text-decoration:none;border:1px solid rgba(236,232,224,.24);padding:0 14px;border-radius:2px}
+.top-links a:hover{border-color:#ece8e0}
+.top-links a.back{background:#ece8e0;border-color:#ece8e0;color:#0f0e0c;font-weight:600}
+.top-links a.back:hover{opacity:.85}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a49c;margin-bottom:12px}
+.top h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,5vw,42px);letter-spacing:-.015em;color:#ece8e0;margin-bottom:8px}
+.top .sub{color:#ece8e0;font-size:15.5px;max-width:560px}
+
+.content{margin:-30px auto 30px;position:relative;z-index:5}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.tile{background:var(--paper);border:1px solid var(--border);border-left:1px solid var(--border-strong);border-radius:3px;padding:20px 22px;box-shadow:none}
+.tile .k{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.tile .v{font-family:var(--mono);font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.tile .v a{display:inline-block;padding:12px 0;margin:-12px 0}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:3px;padding:22px 24px;box-shadow:none}
+.card h2{font-family:var(--display);font-weight:600;font-size:19px;color:var(--ink-2);letter-spacing:-.01em;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted);line-height:1.65}
+.card.wide{grid-column:1 / -1}
+.card.hint{background:var(--paper-2)}
+
+footer{padding:4px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--muted);align-items:center}
+footer a{display:inline-block;padding:12px 2px}
+
+@media(max-width:760px){
+  .tiles,.cards{grid-template-columns:1fr}
+  .top{padding:16px 0 52px}
+  .top-bar{margin-bottom:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="cb-brand" href="/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.4" aria-hidden="true"><path d="M29 6.5H5.6L10.2 25.5H25"/></svg>Containerbuch <span>· von Contena</span></a>
+      <nav class="top-links" aria-label="Seiten"><a class="back" href="/">← Zur App</a><a href="/datenschutz">Datenschutz</a></nav>
+    </div>
+    <div class="eyebrow">Rechtliches</div>
+    <h1>Impressum</h1>
+    <p class="sub">Angaben gemäß §&nbsp;5 Digitale-Dienste-Gesetz (DDG)</p>
+  </div>
+</header>
+
+<div class="wrap content">
+  <div class="tiles">
+    <div class="tile">
+      <div class="k">Diensteanbieter</div>
+      <div class="v">[Name / Firma]<br>[Straße Nr.]<br>[PLZ Ort]<br>[Land]</div>
+    </div>
+    <div class="tile">
+      <div class="k">Kontakt</div>
+      <div class="v">E-Mail: <a href="mailto:kontakt@example.org">kontakt@example.org</a><br>Web: <a href="https://example.org" target="_blank" rel="noopener">example.org</a><br><span style="color:var(--muted)">Verantwortlich für den Inhalt:<br>[Name] (Anschrift siehe Diensteanbieter)</span></div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Haftung für Inhalte</h2>
+      <p>Als Diensteanbieter bin ich gemäß §&nbsp;7 Abs.&nbsp;1 DDG für eigene Inhalte auf diesen
+      Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§&nbsp;8 bis 10 DDG bin ich
+      als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
+      Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige
+      Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
+      Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.</p>
+    </div>
+    <div class="card">
+      <h2>Haftung für Links</h2>
+      <p>Dieses Angebot enthält ggf. Links zu externen Websites Dritter, auf deren Inhalte
+      ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr
+      übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder
+      Betreiber der Seiten verantwortlich.</p>
+    </div>
+    <div class="card">
+      <h2>Urheberrecht</h2>
+      <p>Die durch den Diensteanbieter erstellten Inhalte und Werke auf diesen Seiten
+      unterliegen dem deutschen Urheberrecht. Die in der Anwendung erfassten Daten und
+      hochgeladenen Inhalte verbleiben im Eigentum der jeweils erfassenden Nutzer bzw.
+      der nutzenden Baustelle.</p>
+    </div>
+    <div class="card hint">
+      <h2>Hinweis zur Anwendung</h2>
+      <p>Containerbuch ist eine zugangsbeschränkte Fachanwendung zur
+      digitalen Containerdokumentation in der Schadstoffsanierung (Register- und Nachweispflichten
+      nach §&nbsp;49/50 KrWG). Der Zugang erfolgt ausschließlich über vergebene Benutzerkonten.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Stand: 24.&nbsp;September 2026</span>
+    <span><a href="/">Zur App</a> · <a href="/datenschutz">Datenschutzerklärung →</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

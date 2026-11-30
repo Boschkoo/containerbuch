@@ -1,0 +1,19 @@
+[Unit]
+Description=Containerbuch (FastAPI)
+After=network.target
+
+[Service]
+User=container-app
+Group=container-app
+WorkingDirectory=/opt/container-mgmt
+EnvironmentFile=/opt/container-mgmt/.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m uvicorn app:app --host 127.0.0.1 --port 8004
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/container-mgmt/data /opt/container-mgmt/uploads
+
+[Install]
+WantedBy=multi-user.target
